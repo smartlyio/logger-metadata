@@ -24,10 +24,11 @@ jobs:
           fetch-depth: 0
       - name: Generate GitHub App token
         id: app-token
-        uses: actions/create-github-app-token@v3
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
-          app-id: ${{ secrets.SMARTLYIO_GH_APP_ID }}
+          client-id: ${{ secrets.SMARTLYIO_GH_APP_ID }}
           private-key: ${{ secrets.SMARTLYIO_GH_APP_PRIVATE_KEY }}
+          permission-contents: write
       - id: publish
         name: publish ruby
         uses: ./.github/publish-ruby
