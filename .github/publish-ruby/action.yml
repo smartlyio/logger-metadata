@@ -10,8 +10,8 @@ inputs:
   artifactory-gem-read-token:
     description: "Token for Artifactory gem read access"
     required: true
-  git-deploy-key:
-    description: "Deploy key for git"
+  release-token:
+    description: "GitHub token (job GITHUB_TOKEN or minted GitHub App installation token) to authenticate git over HTTPS"
     required: true
   artifactory-gem-push-token:
     description: "Token for Artifactory gem push access"
@@ -44,10 +44,10 @@ runs:
       with:
         bundler-cache: true
     - name: Setup publish environment
-      uses: smartlyio/setup-git-action@v2
+      uses: smartlyio/setup-git-action@v3
       if: steps.version_check.outputs.continue_release == 'true'
-      env:
-        GIT_DEPLOY_KEY: ${{ inputs.git-deploy-key }}
+      with:
+        token: ${{ inputs.release-token }}
     - name: Set branch head
       id: branch_head
       shell: bash
